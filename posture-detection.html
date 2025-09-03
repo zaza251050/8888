@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตรวจจับท่าทาง AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- TensorFlow.js and Pose Detection -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.16.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.16.0/dist/tf-backend-webgl.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@3.5.0/dist/pose-detection.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2>สุขภาพดี</h2>
+            <div class="nav-logo">
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">หน้าแรก</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link">เข้าสู่ระบบ</a>
+                </li>
+                <li class="nav-item">
+                    <a href="calorie-calculator.html" class="nav-link">คำนวณแคลอรี่</a>
+                </li>
+                <li class="nav-item">
+                    <a href="exercise-guide.html" class="nav-link">แนะนำการออกกำลังกาย</a>
+                </li>
+                <li class="nav-item">
+                    <a href="posture-detection.html" class="nav-link active">ตรวจจับท่าทาง AI</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="pose-section">
+            <div class="container">
+                <h1>ตรวจจับท่าทางด้วย AI</h1>
+                <p class="pose-description">ใช้กล้องเว็บแคมเพื่อตรวจจับท่าทางแบบเรียลไทม์ พร้อมคำแนะนำว่าถูกต้องหรือควรปรับ</p>
+
+                <div class="pose-controls">
+                    <div class="form-group">
+                        <label for="exerciseSelect">เลือกท่าที่ต้องการตรวจจับ</label>
+                        <select id="exerciseSelect">
+                            <option value="standing">ยืนตรง (ท่าทางทั่วไป)</option>
+                            <option value="squat">Squat</option>
+                            <option value="pushup">Push-up</option>
+                        </select>
+                    </div>
+                    <div class="pose-buttons">
+                        <button id="startBtn" class="btn btn-primary"><i class="fas fa-video"></i> เริ่มตรวจจับ</button>
+                        <button id="stopBtn" class="btn" disabled><i class="fas fa-stop"></i> หยุด</button>
+                    </div>
+                    <label class="checkbox-label" style="margin-top: 0.5rem;">
+                        <input type="checkbox" id="sendToServer" /> ส่งผลการตรวจไปยังเซิร์ฟเวอร์ (API)
+                    </label>
+                </div>
+
+                <div class="pose-container">
+                    <video id="video" playsinline muted></video>
+                    <canvas id="output"></canvas>
+                    <div id="statusBadge" class="pose-badge">พร้อมเริ่ม</div>
+                </div>
+
+                <div class="pose-metrics">
+                    <div class="metric"><span class="metric-label">FPS</span><span id="fpsVal" class="metric-value">-</span></div>
+                    <div class="metric"><span class="metric-label">คะแนนความมั่นใจ</span><span id="scoreVal" class="metric-value">-</span></div>
+                    <div class="metric"><span class="metric-label">มุมหลัก</span><span id="angleVal" class="metric-value">-</span></div>
+                    <div class="metric"><span class="metric-label">ผลลัพธ์</span><span id="resultVal" class="metric-value">-</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 สุขภาพดี. สงวนลิขสิทธิ์.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="posture-detection.js"></script>
+</body>
+<script>
+// ป้องกัน Safari/iOS เล่นเสียงอัตโนมัติด้วยการ mute ไว้แล้วใน video
+</script>
+</html>
+
+

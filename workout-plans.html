@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แผนการออกกำลังกาย - ระบบติดตามสุขภาพ</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>สุขภาพดี</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> หน้าแรก</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link">เข้าสู่ระบบ</a>
+                </li>
+                <li class="nav-item">
+                    <a href="calorie-calculator.html" class="nav-link">คำนวณแคลอรี่</a>
+                </li>
+                <li class="nav-item">
+                    <a href="exercise-guide.html" class="nav-link">แนะนำการออกกำลังกาย</a>
+                </li>
+                <li class="nav-item">
+                    <a href="posture-detection.html" class="nav-link">ตรวจจับท่าทาง AI</a>
+                </li>
+                <li class="nav-item">
+                    <a href="workout-plans.html" class="nav-link active">แผนการออกกำลังกาย</a>
+                </li>
+                <li class="nav-item">
+                    <a href="workout-tracking.html" class="nav-link">ติดตามการออกกำลังกาย</a>
+                </li>
+                <li class="nav-item">
+                    <a href="health-tracking.html" class="nav-link">ติดตามสุขภาพ</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <div class="dashboard">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-plus"></i> สร้างแผนใหม่</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="planForm">
+                            <div class="form-group">
+                                <label for="planName">ชื่อแผน:</label>
+                                <input type="text" id="planName" name="planName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="description">รายละเอียด:</label>
+                                <textarea id="description" name="description" rows="3"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="startDate">วันเริ่มต้น:</label>
+                                    <input type="date" id="startDate" name="startDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="endDate">วันสิ้นสุด:</label>
+                                    <input type="date" id="endDate" name="endDate" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> สร้างแผน
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-list"></i> แผนการออกกำลังกายของฉัน</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="plansList" class="plans-grid">
+                            <!-- แผนการออกกำลังกายจะแสดงที่นี่ -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal สำหรับดูรายละเอียดแผน -->
+    <div id="planModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">รายละเอียดแผน</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="planDetails">
+                    <!-- รายละเอียดแผนจะแสดงที่นี่ -->
+                </div>
+                <div class="exercises-section">
+                    <h3>รายการออกกำลังกาย</h3>
+                    <div id="exercisesList" class="exercises-list">
+                        <!-- รายการออกกำลังกายจะแสดงที่นี่ -->
+                    </div>
+                    <button id="addExerciseBtn" class="btn btn-secondary">
+                        <i class="fas fa-plus"></i> เพิ่มการออกกำลังกาย
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal สำหรับเพิ่มการออกกำลังกาย -->
+    <div id="exerciseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>เพิ่มการออกกำลังกาย</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="exerciseForm">
+                    <div class="form-group">
+                        <label for="exerciseName">ชื่อการออกกำลังกาย:</label>
+                        <input type="text" id="exerciseName" name="exerciseName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sets">จำนวนเซ็ต:</label>
+                            <input type="number" id="sets" name="sets" min="1" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="reps">จำนวนครั้ง:</label>
+                            <input type="number" id="reps" name="reps" min="1" value="10">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="duration">ระยะเวลา (นาที):</label>
+                            <input type="number" id="duration" name="duration" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="rest">พัก (นาที):</label>
+                            <input type="number" id="rest" name="rest" min="0" value="1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="dayOfWeek">วันในสัปดาห์:</label>
+                        <select id="dayOfWeek" name="dayOfWeek">
+                            <option value="monday">จันทร์</option>
+                            <option value="tuesday">อังคาร</option>
+                            <option value="wednesday">พุธ</option>
+                            <option value="thursday">พฤหัสบดี</option>
+                            <option value="friday">ศุกร์</option>
+                            <option value="saturday">เสาร์</option>
+                            <option value="sunday">อาทิตย์</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> เพิ่ม
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="closeExerciseModal()">
+                            <i class="fas fa-times"></i> ยกเลิก
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 สุขภาพดี. สงวนลิขสิทธิ์.</p>
+        </div>
+    </footer>
+ 
+    <script src="script.js"></script>
+    <script src="workout-plans.js"></script>
+</body>
+</html>

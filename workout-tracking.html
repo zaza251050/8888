@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดตามการออกกำลังกาย - ระบบติดตามสุขภาพ</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>สุขภาพดี</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> หน้าแรก</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link">เข้าสู่ระบบ</a>
+                </li>
+                <li class="nav-item">
+                    <a href="calorie-calculator.html" class="nav-link">คำนวณแคลอรี่</a>
+                </li>
+                <li class="nav-item">
+                    <a href="exercise-guide.html" class="nav-link">แนะนำการออกกำลังกาย</a>
+                </li>
+                <li class="nav-item">
+                    <a href="posture-detection.html" class="nav-link">ตรวจจับท่าทาง AI</a>
+                </li>
+                <li class="nav-item">
+                    <a href="workout-plans.html" class="nav-link">แผนการออกกำลังกาย</a>
+                </li>
+                <li class="nav-item">
+                    <a href="workout-tracking.html" class="nav-link active">ติดตามการออกกำลังกาย</a>
+                </li>
+                <li class="nav-item">
+                    <a href="health-tracking.html" class="nav-link">ติดตามสุขภาพ</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <div class="dashboard">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-plus"></i> บันทึกการออกกำลังกาย</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="workoutForm">
+                            <div class="form-group">
+                                <label for="exerciseName">ชื่อการออกกำลังกาย:</label>
+                                <input type="text" id="exerciseName" name="exerciseName" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="workoutDate">วันที่:</label>
+                                    <input type="date" id="workoutDate" name="workoutDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="planId">แผน (ไม่บังคับ):</label>
+                                    <select id="planId" name="planId">
+                                        <option value="">ไม่มีแผน</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="setsCompleted">จำนวนเซ็ตที่ทำ:</label>
+                                    <input type="number" id="setsCompleted" name="setsCompleted" min="0" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="repsCompleted">จำนวนครั้งที่ทำ:</label>
+                                    <input type="number" id="repsCompleted" name="repsCompleted" min="0" value="0">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="durationMinutes">ระยะเวลา (นาที):</label>
+                                    <input type="number" id="durationMinutes" name="durationMinutes" min="0" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="weightUsed">น้ำหนักที่ใช้ (กก.):</label>
+                                    <input type="number" id="weightUsed" name="weightUsed" min="0" step="0.1" value="0">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="notes">บันทึกเพิ่มเติม:</label>
+                                <textarea id="notes" name="notes" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> บันทึก
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-filter"></i> กรองข้อมูล</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="filter-controls">
+                            <div class="form-row">
+                                
+                                <div class="form-group">
+                                    <label for="filterPlan">แผน:</label>
+                                    <select id="filterPlan" name="filterPlan">
+                                        <option value="">ทุกแผน</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <button onclick="loadWorkoutLogs()" class="btn btn-secondary">
+                                        <i class="fas fa-search"></i> ค้นหา
+                                    </button>
+                                    <button onclick="clearFilters()" class="btn btn-outline">
+                                        <i class="fas fa-times"></i> ล้าง
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-list"></i> ประวัติการออกกำลังกาย</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="workoutLogs" class="workout-logs">
+                            <!-- ประวัติการออกกำลังกายจะแสดงที่นี่ -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-chart-bar"></i> สถิติการออกกำลังกาย</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value" id="totalWorkouts">0</div>
+                                <div class="stat-label">การออกกำลังกายทั้งหมด</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="totalDuration">0</div>
+                                <div class="stat-label">เวลารวม (นาที)</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="avgDuration">0</div>
+                                <div class="stat-label">เวลาเฉลี่ยต่อครั้ง</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="streakDays">0</div>
+                                <div class="stat-label">วันติดต่อกัน</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal สำหรับแก้ไขบันทึก -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>แก้ไขบันทึกการออกกำลังกาย</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editForm">
+                    <input type="hidden" id="editId" name="editId">
+                    <div class="form-group">
+                        <label for="editExerciseName">ชื่อการออกกำลังกาย:</label>
+                        <input type="text" id="editExerciseName" name="editExerciseName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editSetsCompleted">จำนวนเซ็ตที่ทำ:</label>
+                            <input type="number" id="editSetsCompleted" name="editSetsCompleted" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="editRepsCompleted">จำนวนครั้งที่ทำ:</label>
+                            <input type="number" id="editRepsCompleted" name="editRepsCompleted" min="0">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editDurationMinutes">ระยะเวลา (นาที):</label>
+                            <input type="number" id="editDurationMinutes" name="editDurationMinutes" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="editWeightUsed">น้ำหนักที่ใช้ (กก.):</label>
+                            <input type="number" id="editWeightUsed" name="editWeightUsed" min="0" step="0.1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editNotes">บันทึกเพิ่มเติม:</label>
+                        <textarea id="editNotes" name="editNotes" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> บันทึก
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="closeEditModal()">
+                            <i class="fas fa-times"></i> ยกเลิก
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 สุขภาพดี. สงวนลิขสิทธิ์.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="workout-tracking.js"></script>
+</body>
+</html>

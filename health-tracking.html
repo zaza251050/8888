@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดตามสุขภาพ - ระบบติดตามสุขภาพ</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>สุขภาพดี</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> หน้าแรก</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link">เข้าสู่ระบบ</a>
+                </li>
+                <li class="nav-item">
+                    <a href="calorie-calculator.html" class="nav-link">คำนวณแคลอรี่</a>
+                </li>
+                <li class="nav-item">
+                    <a href="exercise-guide.html" class="nav-link">แนะนำการออกกำลังกาย</a>
+                </li>
+                <li class="nav-item">
+                    <a href="posture-detection.html" class="nav-link">ตรวจจับท่าทาง AI</a>
+                </li>
+                <li class="nav-item">
+                    <a href="workout-plans.html" class="nav-link">แผนการออกกำลังกาย</a>
+                </li>
+                <li class="nav-item">
+                    <a href="workout-tracking.html" class="nav-link">ติดตามการออกกำลังกาย</a>
+                </li>
+                <li class="nav-item">
+                    <a href="health-tracking.html" class="nav-link active">ติดตามสุขภาพ</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <div class="dashboard">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-plus"></i> บันทึกสุขภาพ</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="healthForm">
+                            <div class="form-group">
+                                <label for="logDate">วันที่:</label>
+                                <input type="date" id="logDate" name="logDate" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="weight">น้ำหนัก (กก.):</label>
+                                    <input type="number" id="weight" name="weight" min="0" step="0.1">
+                                </div>
+                                
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="muscleMass">มวลกล้ามเนื้อ (กก.):</label>
+                                    <input type="number" id="muscleMass" name="muscleMass" min="0" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="heartRate">อัตราการเต้นของหัวใจ (ครั้ง/นาที):</label>
+                                    <input type="number" id="heartRate" name="heartRate" min="0" max="300">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="sleepHours">เวลานอน (ชั่วโมง):</label>
+                                    <input type="number" id="sleepHours" name="sleepHours" min="0" max="24" step="0.5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="waterIntakeLiters">น้ำที่ดื่ม (ลิตร):</label>
+                                    <input type="number" id="waterIntakeLiters" name="waterIntakeLiters" min="0" max="20" step="0.1">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="mood">อารมณ์:</label>
+                                <select id="mood" name="mood">
+                                    <option value="">เลือกอารมณ์</option>
+                                    <option value="excellent">ยอดเยี่ยม</option>
+                                    <option value="good">ดี</option>
+                                    <option value="neutral">ปกติ</option>
+                                    <option value="bad">ไม่ดี</option>
+                                    <option value="terrible">แย่มาก</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="notes">บันทึกเพิ่มเติม:</label>
+                                <textarea id="notes" name="notes" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> บันทึก
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-chart-line"></i> สรุปสุขภาพ</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value" id="latestWeight">-</div>
+                                <div class="stat-label">น้ำหนักล่าสุด (กก.)</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="weightChange">-</div>
+                                <div class="stat-label">การเปลี่ยนแปลงน้ำหนัก</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="avgWeight">-</div>
+                                <div class="stat-label">น้ำหนักเฉลี่ย</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="totalRecords">0</div>
+                                <div class="stat-label">จำนวนบันทึก</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-table"></i> ตารางบันทึกสุขภาพ</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table id="healthTable" class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>วันที่</th>
+                                        <th>น้ำหนัก (กก.)</th>
+                                        <th>กล้ามเนื้อ (กก.)</th>
+                                        <th>ชีพจร</th>
+                                        <th>นอน (ชม.)</th>
+                                        <th>น้ำ (ลิตร)</th>
+                                        <th>อารมณ์</th>
+                                        <th>การจัดการ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="healthTableBody">
+                                    <!-- ข้อมูลจะแสดงที่นี่ -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal สำหรับแก้ไขบันทึก -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>แก้ไขบันทึกสุขภาพ</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editForm">
+                    <input type="hidden" id="editId" name="editId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editWeight">น้ำหนัก (กก.):</label>
+                            <input type="number" id="editWeight" name="editWeight" min="0" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="editMuscleMass">กล้ามเนื้อ (กก.):</label>
+                            <input type="number" id="editMuscleMass" name="editMuscleMass" min="0" step="0.1">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editHeartRate">ชีพจร:</label>
+                            <input type="number" id="editHeartRate" name="editHeartRate" min="0" max="300">
+                        </div>
+                        <div class="form-group">
+                            <label for="editSleepHours">นอน (ชม.):</label>
+                            <input type="number" id="editSleepHours" name="editSleepHours" min="0" max="24" step="0.5">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editSleepHours">นอน (ชม.):</label>
+                            <input type="number" id="editSleepHours" name="editSleepHours" min="0" max="24" step="0.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="editWaterIntakeLiters">น้ำ (ลิตร):</label>
+                            <input type="number" id="editWaterIntakeLiters" name="editWaterIntakeLiters" min="0" max="20" step="0.1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editMood">อารมณ์:</label>
+                        <select id="editMood" name="editMood">
+                            <option value="">เลือกอารมณ์</option>
+                            <option value="excellent">ยอดเยี่ยม</option>
+                            <option value="good">ดี</option>
+                            <option value="neutral">ปกติ</option>
+                            <option value="bad">ไม่ดี</option>
+                            <option value="terrible">แย่มาก</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editNotes">บันทึกเพิ่มเติม:</label>
+                        <textarea id="editNotes" name="editNotes" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> บันทึก
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="closeEditModal()">
+                            <i class="fas fa-times"></i> ยกเลิก
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 สุขภาพดี. สงวนลิขสิทธิ์.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="health-tracking.js"></script>
+</body>
+</html>
